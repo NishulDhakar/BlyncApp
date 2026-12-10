@@ -1,10 +1,22 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { apiFetch } from "../lib/api";
+import { API_URL } from "../lib/config";
 
 export type Theme = "light" | "dark" | "system";
 
 export type GameId = "memory" | "motion" | "switch" | "grid" | "digit" | "deductive" | "inductive" | null;
+
+// App game id -> slug used by the website scores and leaderboard.
+export const GAME_SLUGS: Record<string, string> = {
+    switch: "switch-challenge",
+    digit: "digit-challenge",
+    deductive: "deductive-challenge",
+    motion: "motion-challenge",
+    grid: "grid-challenge",
+    inductive: "inductive-challenge",
+};
 
 interface AppState {
     // Theme State
@@ -20,6 +32,7 @@ interface AppState {
     startGame: (game: GameId) => void;
     endGame: () => void;
     increaseScore: (points: number) => void;
+    submitScore: (gameSlug: string, value: number) => Promise<boolean>;
     nextLevel: () => void;
     fetchLeaderboard: () => Promise<any[]>;
 }
@@ -45,28 +58,20 @@ export const useAppStore = create<AppState>()(
 
             endGame: () => set({ isGameActive: false, activeGame: null }),
 
-            increaseScore: async (points: number) => {
-                // Optimistic UI update
-                set((state) => ({ score: Math.max(0, state.score + points) }));
+            // Local running total shown on the home screen.
+            increaseScore: (points: number) =>
+                set((state) => ({ score: Math.max(0, state.score + points) })),
 
-                let state = get();
-                if (!state.activeGame) return;
-
-                // Post score to the deployed backend
+            // Saves one finished session to the account (same table as the website).
+            submitScore: async (gameSlug: string, value: number) => {
                 try {
-                    const API_URL = process.env.EXPO_PUBLIC_API_URL || "https://www.cognitivegames.me";
-                    await fetch(`${API_URL}/api/score`, {
+                    const res = await apiFetch("/api/scores", {
                         method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            gameId: state.activeGame,
-                            score: points
-                        })
+                        body: JSON.stringify({ gameId: gameSlug, score: Math.max(0, Math.round(value)) }),
                     });
-                } catch (error) {
-                    console.error("Failed to post score", error);
+                    return res.ok;
+                } catch {
+                    return false;
                 }
             },
 
@@ -74,7 +79,6 @@ export const useAppStore = create<AppState>()(
 
             fetchLeaderboard: async () => {
                 try {
-                    const API_URL = process.env.EXPO_PUBLIC_API_URL || "https://www.cognitivegames.me";
                     const response = await fetch(`${API_URL}/api/leaderboard`);
                     if (!response.ok) throw new Error("Leaderboard fetch failed");
                     const data = await response.json();

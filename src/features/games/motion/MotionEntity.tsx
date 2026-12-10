@@ -18,8 +18,8 @@ function ArrowButton({ direction, onPress }: { direction: string; onPress: () =>
     let style: any = {
         position: 'absolute', width: 32, height: 32, backgroundColor: 'white',
         borderRadius: 16, alignItems: 'center', justifyContent: 'center',
-        borderWidth: 2, borderColor: '#332A24',
-        shadowColor: '#332A24', shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, zIndex: 100
+        borderWidth: 2, borderColor: '#0F1B3D',
+        shadowColor: '#0F1B3D', shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, zIndex: 100
     };
     switch (direction) {
         case 'up': style.top = -16; style.left = '50%'; style.marginLeft = -16; break;
@@ -30,7 +30,7 @@ function ArrowButton({ direction, onPress }: { direction: string; onPress: () =>
     const iconName = `arrow-${direction}`;
     return (
         <TouchableOpacity style={style} onPress={onPress} activeOpacity={0.7}>
-            <MaterialCommunityIcons name={iconName as any} size={18} color="#332A24" />
+            <MaterialCommunityIcons name={iconName as any} size={18} color="#0F1B3D" />
         </TouchableOpacity>
     );
 }
@@ -158,9 +158,9 @@ export default function MotionEntity({ entity, cellSize, bounds, isSelected, onS
                     <View className="absolute top-0 left-0 right-0 h-3 bg-white/20" />
 
                     {entity.type === 'ball' ? (
-                        <View className="w-10 h-10 bg-surfaceLight rounded-full border-[3px] border-borderDark shadow-[2px_2px_0px_#332A24]" />
+                        <View className="w-10 h-10 bg-surfaceLight rounded-full border-[3px] border-borderDark shadow-[2px_2px_0px_#0F1B3D]" />
                     ) : (
-                        <MaterialCommunityIcons name="drag-horizontal-variant" size={24} color="#332A24" style={{ opacity: 0.3 }} />
+                        <MaterialCommunityIcons name="drag-horizontal-variant" size={24} color="#0F1B3D" style={{ opacity: 0.3 }} />
                     )}
                 </View>
 

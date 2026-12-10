@@ -13,7 +13,7 @@ interface SwitchBoardProps {
 export default function SwitchBoard({ puzzle, isAnswered, isCorrect, selected, handleSelect }: SwitchBoardProps) {
     if (!puzzle) {
         return (
-            <View className="items-center justify-center p-8 w-full bg-surfaceLight rounded-3xl border-[4px] border-borderDark shadow-[8px_8px_0px_#332A24]">
+            <View className="items-center justify-center p-8 w-full bg-surfaceLight rounded-3xl border-[4px] border-borderDark shadow-[8px_8px_0px_#0F1B3D]">
                 <Text className="text-borderDark font-bold text-lg">Loading puzzle...</Text>
             </View>
         );
@@ -89,7 +89,7 @@ export default function SwitchBoard({ puzzle, isAnswered, isCorrect, selected, h
                             onPress={() => handleSelect(option)}
                             disabled={disabled}
                             activeOpacity={0.7}
-                            className={`w-[48%] py-4 rounded-2xl border-[3px] border-borderDark ${optionBg} items-center justify-center shadow-[4px_4px_0px_#332A24]`}
+                            className={`w-[48%] py-4 rounded-2xl border-[3px] border-borderDark ${optionBg} items-center justify-center shadow-[4px_4px_0px_#0F1B3D]`}
                         >
                             <Text className={`font-black text-borderDark ${option.length > 5 ? 'text-sm' : 'text-lg'}`}>
                                 {formattedOption}

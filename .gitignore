@@ -42,3 +42,7 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Play Store service account key (never commit)
+play-service-account.json
+*.keystore

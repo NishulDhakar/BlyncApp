@@ -7,14 +7,14 @@ import { motionLevels } from '../features/games/motion/logic';
 import MotionBoard from '../features/games/motion/MotionBoard';
 import { useAudio } from '../providers/AudioProvider';
 import { BackButton } from '../shared/components/BackButton';
-import { useAppStore } from '../store/useAppStore';
+import { GAME_SLUGS, useAppStore } from '../store/useAppStore';
 
 const SESSION_TIME = 240;
 const TIME_PER_LEVEL = 30;
 
 export default function MotionGameScreen() {
     const router = useRouter();
-    const { increaseScore, score } = useAppStore();
+    const { increaseScore, submitScore, score } = useAppStore();
     const { playWin, playLose } = useAudio();
 
     const [currentLevelIdx, setCurrentLevelIdx] = useState(0);
@@ -83,12 +83,17 @@ export default function MotionGameScreen() {
 
     const activeLevel = motionLevels[currentLevelIdx];
 
+    useEffect(() => {
+        if (isGameOver) void submitScore(GAME_SLUGS.motion, Math.max(0, correct * 4 - wrong));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isGameOver]);
+
     if (isGameOver) {
         return (
             <View className="flex-1 bg-background justify-center items-center p-6">
-                <View className="bg-surfaceLight p-8 rounded-[32px] w-full max-w-sm items-center border-[4px] border-borderDark shadow-[8px_8px_0px_#332A24]">
+                <View className="bg-surfaceLight p-8 rounded-[32px] w-full max-w-sm items-center border-[4px] border-borderDark shadow-[8px_8px_0px_#0F1B3D]">
                     <Text className="text-borderDark text-3xl font-black mb-2 text-center">Session Complete</Text>
-                    <Text className="text-textSecondary font-bold text-lg mb-8 uppercase tracking-widest">Time's Up!</Text>
+                    <Text className="text-textSecondary font-bold text-lg mb-8 uppercase tracking-widest">Time&apos;s Up!</Text>
 
                     <View className="flex-row gap-6 mb-8 w-full justify-center">
                         <View className="items-center bg-surface p-4 rounded-2xl border-2 border-borderDark">
@@ -101,13 +106,13 @@ export default function MotionGameScreen() {
                         </View>
                     </View>
 
-                    <View className="mb-8 items-center bg-accent p-6 rounded-2xl w-full border-[3px] border-borderDark shadow-[4px_4px_0px_#332A24]">
+                    <View className="mb-8 items-center bg-accent p-6 rounded-2xl w-full border-[3px] border-borderDark shadow-[4px_4px_0px_#0F1B3D]">
                         <Text className="text-borderDark font-bold uppercase tracking-widest text-xs mb-1">Earned</Text>
                         <Text className="text-surfaceLight font-black text-5xl">+{Math.max(0, (correct * 4) - wrong)} <Text className="text-xl">pts</Text></Text>
                     </View>
 
                     <TouchableOpacity
-                        className="bg-surfaceLight border-[3px] border-borderDark px-8 py-4 rounded-2xl w-full items-center shadow-[4px_4px_0px_#332A24]"
+                        className="bg-surfaceLight border-[3px] border-borderDark px-8 py-4 rounded-2xl w-full items-center shadow-[4px_4px_0px_#0F1B3D]"
                         onPress={() => router.back()}
                     >
                         <Text className="text-borderDark font-black text-lg">Return to Menu</Text>
@@ -125,13 +130,13 @@ export default function MotionGameScreen() {
                     <View className="flex-row justify-between items-center px-6 py-4 mt-12">
                         <BackButton />
 
-                        <View className="items-center bg-surface px-6 py-2 rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#332A24]">
+                        <View className="items-center bg-surface px-6 py-2 rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#0F1B3D]">
                             <Text className="text-textSecondary font-bold text-xs uppercase tracking-widest">Level {currentLevelIdx + 1}</Text>
                             <Text className="text-borderDark font-black text-xl">Motion</Text>
                         </View>
 
-                        <View className="bg-accent px-4 py-2.5 rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#332A24] flex-row items-center gap-1.5">
-                            <MaterialCommunityIcons name="timer-outline" size={16} color="#332A24" />
+                        <View className="bg-accent px-4 py-2.5 rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#0F1B3D] flex-row items-center gap-1.5">
+                            <MaterialCommunityIcons name="timer-outline" size={16} color="#0F1B3D" />
                             <Text className="text-borderDark font-black">{formatTime(sessionTime)}</Text>
                         </View>
                     </View>
@@ -156,7 +161,7 @@ export default function MotionGameScreen() {
                         {/* Controls */}
                         <View className="mt-4 flex-row gap-6 w-full justify-center">
                             <View className="items-center">
-                                <View className="w-16 h-16 rounded-2xl border-[3px] border-borderDark bg-surface items-center justify-center mb-2 shadow-[4px_4px_0px_#332A24]">
+                                <View className="w-16 h-16 rounded-2xl border-[3px] border-borderDark bg-surface items-center justify-center mb-2 shadow-[4px_4px_0px_#0F1B3D]">
                                     <Text className="text-success font-black text-2xl">{correct}</Text>
                                 </View>
                                 <Text className="text-textSecondary text-xs font-bold uppercase">Solved</Text>
@@ -167,15 +172,15 @@ export default function MotionGameScreen() {
                                 onPress={handleSkip}
                                 activeOpacity={0.7}
                             >
-                                <View className="w-20 h-20 rounded-2xl border-[3px] border-borderDark bg-[#f4a261] items-center justify-center mb-1 shadow-[4px_4px_0px_#332A24]">
-                                    <MaterialCommunityIcons name="skip-next" size={36} color="#332A24" />
+                                <View className="w-20 h-20 rounded-2xl border-[3px] border-borderDark bg-[#f4a261] items-center justify-center mb-1 shadow-[4px_4px_0px_#0F1B3D]">
+                                    <MaterialCommunityIcons name="skip-next" size={36} color="#0F1B3D" />
                                 </View>
                                 <Text className="text-borderDark text-xs font-black uppercase tracking-widest">Skip</Text>
                             </TouchableOpacity>
                         </View>
 
                         <Text className="text-center text-textSecondary font-bold mt-8 px-8 leading-6">
-                            Drag the red block to the hole. Blocks can slide, but obstacles don't move.
+                            Drag the red block to the hole. Blocks can slide, but obstacles don&apos;t move.
                         </Text>
                     </View>
                 </SafeAreaView>

@@ -15,7 +15,7 @@ export function BackButton({ className = "", onPress }: BackButtonProps) {
 
     return (
         <TouchableOpacity
-            className={`w-12 h-12 bg-surfaceLight items-center justify-center rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#332A24] ${className}`}
+            className={`w-12 h-12 bg-surfaceLight items-center justify-center rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#0F1B3D] ${className}`}
             activeOpacity={0.7}
             onPress={() => {
                 playClick();
@@ -26,7 +26,7 @@ export function BackButton({ className = "", onPress }: BackButtonProps) {
                 }
             }}
         >
-            <MaterialCommunityIcons name="chevron-left" size={28} color="#332A24" />
+            <MaterialCommunityIcons name="chevron-left" size={28} color="#0F1B3D" />
         </TouchableOpacity>
     );
 }

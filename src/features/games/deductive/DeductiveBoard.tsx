@@ -19,7 +19,7 @@ export default function DeductiveBoard({
 }: DeductiveBoardProps) {
     if (!puzzle) {
         return (
-            <View className="items-center justify-center p-10 w-full aspect-square bg-white rounded-3xl border-4 border-borderDark shadow-[10px_10px_0px_#332A24]">
+            <View className="items-center justify-center p-10 w-full aspect-square bg-white rounded-3xl border-4 border-borderDark shadow-[10px_10px_0px_#0F1B3D]">
                 <Text className="text-borderDark font-bold text-lg tracking-wide">
                     Generating Puzzle...
                 </Text>
@@ -140,7 +140,7 @@ export default function DeductiveBoard({
                             disabled={disabled}
                             onPress={() => handleSelect(option)}
                             activeOpacity={0.8}
-                            className={`w-[72px] h-[72px] rounded-3xl border-4 ${border} ${bgColor} items-center justify-center shadow-[6px_6px_0px_#332A24]`}
+                            className={`w-[72px] h-[72px] rounded-3xl border-4 ${border} ${bgColor} items-center justify-center shadow-[6px_6px_0px_#0F1B3D]`}
                         >
                             <Text className="text-3xl font-bold text-borderDark">
                                 {option}

@@ -5,7 +5,7 @@ import DigitBoard from '../features/games/digit/DigitBoard';
 import { DigitProblem, checkAnswer, generateDigitProblem } from '../features/games/digit/logic';
 import { useAudio } from '../providers/AudioProvider';
 import { BackButton } from '../shared/components/BackButton';
-import { useAppStore } from '../store/useAppStore';
+import { GAME_SLUGS, useAppStore } from '../store/useAppStore';
 
 const TIME_PER_QUESTION = 30; // seconds
 const SESSION_TIME = 180; // total session seconds
@@ -13,7 +13,7 @@ const MAX_WRONG = 3; // lives
 
 export default function DigitGameScreen() {
     const router = useRouter();
-    const { increaseScore } = useAppStore();
+    const { increaseScore, submitScore } = useAppStore();
     const { playWin, playLose } = useAudio();
 
     const [level, setLevel] = useState(1);
@@ -132,12 +132,17 @@ export default function DigitGameScreen() {
         return `${m}:${s.toString().padStart(2, '0')}`;
     };
 
+    useEffect(() => {
+        if (isGameOver) void submitScore(GAME_SLUGS.digit, correctCount);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isGameOver]);
+
     if (isGameOver) {
         const pointsEarned = Math.max(0, (correctCount * 15) - (wrongCount * 5));
 
         return (
             <View className="flex-1 bg-background justify-center items-center p-6">
-                <View className="bg-surfaceLight p-8 rounded-[32px] w-full max-w-sm items-center border-[4px] border-borderDark shadow-[8px_8px_0px_#332A24]">
+                <View className="bg-surfaceLight p-8 rounded-[32px] w-full max-w-sm items-center border-[4px] border-borderDark shadow-[8px_8px_0px_#0F1B3D]">
                     {wrongCount >= MAX_WRONG ? (
                         <Text className="text-danger text-3xl font-black mb-2 text-center">Out of Lives!</Text>
                     ) : (
@@ -156,13 +161,13 @@ export default function DigitGameScreen() {
                         </View>
                     </View>
 
-                    <View className="mb-8 items-center bg-accent p-6 rounded-2xl w-full border-[3px] border-borderDark shadow-[4px_4px_0px_#332A24]">
+                    <View className="mb-8 items-center bg-accent p-6 rounded-2xl w-full border-[3px] border-borderDark shadow-[4px_4px_0px_#0F1B3D]">
                         <Text className="text-borderDark font-bold uppercase tracking-widest text-xs mb-1">Earned</Text>
                         <Text className="text-surfaceLight font-black text-5xl">+{pointsEarned} <Text className="text-xl">pts</Text></Text>
                     </View>
 
                     <TouchableOpacity
-                        className="bg-surfaceLight border-[3px] border-borderDark px-8 py-4 rounded-2xl w-full items-center shadow-[4px_4px_0px_#332A24]"
+                        className="bg-surfaceLight border-[3px] border-borderDark px-8 py-4 rounded-2xl w-full items-center shadow-[4px_4px_0px_#0F1B3D]"
                         onPress={() => router.back()}
                     >
                         <Text className="text-borderDark font-black text-lg">Return to Menu</Text>
@@ -179,12 +184,12 @@ export default function DigitGameScreen() {
                 <View className="flex-row justify-between items-center px-6 py-4 mt-12">
                     <BackButton />
 
-                    <View className="items-center bg-surface px-6 py-2 rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#332A24]">
+                    <View className="items-center bg-surface px-6 py-2 rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#0F1B3D]">
                         <Text className="text-textSecondary font-bold text-xs uppercase tracking-widest">Level {level}</Text>
                         <Text className="text-borderDark font-black text-xl">Digit</Text>
                     </View>
 
-                    <View className="bg-accent px-4 py-2.5 rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#332A24] items-center">
+                    <View className="bg-accent px-4 py-2.5 rounded-2xl border-[3px] border-borderDark shadow-[3px_3px_0px_#0F1B3D] items-center">
                         <Text className="text-borderDark font-black">{formatTime(sessionTime)}</Text>
                     </View>
                 </View>
