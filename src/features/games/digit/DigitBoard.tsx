@@ -29,7 +29,7 @@ export default function DigitBoard({
 
     if (!problem) {
         return (
-            <View className="items-center justify-center p-8 w-full bg-surfaceLight rounded-3xl border-[4px] border-borderDark shadow-[8px_8px_0px_#332A24]">
+            <View className="items-center justify-center p-8 w-full bg-surfaceLight rounded-3xl border-[4px] border-borderDark shadow-[8px_8px_0px_#0F1B3D]">
                 <Text className="text-borderDark font-bold text-lg">Loading problem...</Text>
             </View>
         );
@@ -99,7 +99,7 @@ export default function DigitBoard({
             </View>
 
             {/* Numpad */}
-            <View className="bg-surfaceLight p-4 rounded-3xl border-[4px] border-borderDark shadow-[6px_6px_0px_#332A24] w-full">
+            <View className="bg-surfaceLight p-4 rounded-3xl border-[4px] border-borderDark shadow-[6px_6px_0px_#0F1B3D] w-full">
                 <View className="flex-row flex-wrap justify-between gap-y-4">
                     {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
                         const isUsed = userDigits.includes(num);
@@ -113,7 +113,7 @@ export default function DigitBoard({
                                 }}
                                 disabled={disabled}
                                 activeOpacity={0.7}
-                                className={`w-[30%] aspect-square rounded-2xl border-[3px] items-center justify-center shadow-[4px_4px_0px_#332A24] ${isUsed ? 'bg-surface border-borderDark/40 opacity-50 shadow-none' : 'bg-white border-borderDark'
+                                className={`w-[30%] aspect-square rounded-2xl border-[3px] items-center justify-center shadow-[4px_4px_0px_#0F1B3D] ${isUsed ? 'bg-surface border-borderDark/40 opacity-50 shadow-none' : 'bg-white border-borderDark'
                                     }`}
                             >
                                 <Text className="text-3xl font-black text-borderDark">{num}</Text>
@@ -124,18 +124,18 @@ export default function DigitBoard({
 
                 <View className="flex-row justify-between mt-4 gap-4">
                     <TouchableOpacity
-                        className="flex-1 bg-surface py-4 rounded-2xl border-[3px] border-borderDark shadow-[4px_4px_0px_#332A24] items-center justify-center"
+                        className="flex-1 bg-surface py-4 rounded-2xl border-[3px] border-borderDark shadow-[4px_4px_0px_#0F1B3D] items-center justify-center"
                         onPress={() => {
                             playClick();
                             handleDelete();
                         }}
                         disabled={isAnswered || userDigits.length === 0}
                     >
-                        <MaterialCommunityIcons name="backspace-outline" size={28} color="#332A24" />
+                        <MaterialCommunityIcons name="backspace-outline" size={28} color="#0F1B3D" />
                     </TouchableOpacity>
 
                     <TouchableOpacity
-                        className={`flex-[2] py-4 rounded-2xl border-[3px] shadow-[4px_4px_0px_#332A24] items-center justify-center ${userDigits.length === problem.blanks && !isAnswered ? 'bg-accent border-borderDark' : 'bg-surface border-borderDark/40 opacity-50 shadow-none'
+                        className={`flex-[2] py-4 rounded-2xl border-[3px] shadow-[4px_4px_0px_#0F1B3D] items-center justify-center ${userDigits.length === problem.blanks && !isAnswered ? 'bg-accent border-borderDark' : 'bg-surface border-borderDark/40 opacity-50 shadow-none'
                             }`}
                         onPress={() => {
                             playClick();

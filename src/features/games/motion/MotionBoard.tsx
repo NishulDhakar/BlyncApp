@@ -63,11 +63,11 @@ export default function MotionBoard({ levelDef, onLevelComplete }: MotionBoardPr
             style={{
                 width: boardWidth,
                 height: boardHeight,
-                backgroundColor: '#FCF6D7',
+                backgroundColor: '#E3EEFF',
                 borderRadius: 16,
                 overflow: 'hidden',
                 borderWidth: 4,
-                borderColor: '#332A24',
+                borderColor: '#0F1B3D',
             }}
         >
             {/* Draw Hole */}
@@ -79,7 +79,7 @@ export default function MotionBoard({ levelDef, onLevelComplete }: MotionBoardPr
                 height: cellSize - 8,
                 backgroundColor: 'rgba(51,42,36,0.1)',
                 borderWidth: 3,
-                borderColor: '#332A24',
+                borderColor: '#0F1B3D',
                 borderStyle: 'dashed',
                 borderRadius: 12,
             }} />
