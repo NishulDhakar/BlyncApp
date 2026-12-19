@@ -5,7 +5,7 @@ Based on what the app does today (account on the Blync backend, scores saved to 
 **Does your app collect or share any of the required user data types?** Yes
 **Is all of the user data collected by your app encrypted in transit?** Yes (HTTPS)
 **Do you provide a way for users to request that their data be deleted?** Yes
-**Account deletion URL:** https://www.cognitivegames.me/delete-account (and in the app: Account > Delete account)
+**Account deletion URL:** https://www.gamifiedaptitude.com/delete-account (and in the app: Account > Delete account)
 
 | Data type | Collected | Shared | Optional | Purpose |
 |---|---|---|---|---|

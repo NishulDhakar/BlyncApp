@@ -12,12 +12,12 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://www.cognitivegames.me" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://www.gamifiedaptitude.com" }
     },
     "production": {
       "autoIncrement": true,
       "android": { "buildType": "app-bundle" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://www.cognitivegames.me" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://www.gamifiedaptitude.com" }
     }
   },
   "submit": {

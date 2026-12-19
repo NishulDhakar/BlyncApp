@@ -3,9 +3,9 @@
 Everything below is something only you can do (accounts, secrets, console). Code is ready.
 
 ## 1. Merge and deploy the website change first
-Merge the BlyncWeb PR "Support the Android app". Vercel redeploys. It adds the Expo auth plugin, accepts the `blync://` redirect, enables account deletion, adds https://www.cognitivegames.me/delete-account and rewrites the privacy policy to match the app.
-No new env vars are needed on Vercel. Check that these already exist there: `BETTER_AUTH_URL` (=https://www.cognitivegames.me), `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `DATABASE_URL`.
-In Google Cloud > APIs & Services > Credentials > your Web OAuth client, the authorised redirect URI `https://www.cognitivegames.me/api/auth/callback/google` must be listed (it already is if web login works).
+Merge the BlyncWeb PR "Support the Android app". Vercel redeploys. It adds the Expo auth plugin, accepts the `blync://` redirect, enables account deletion, adds https://www.gamifiedaptitude.com/delete-account and rewrites the privacy policy to match the app.
+No new env vars are needed on Vercel. Check that these already exist there: `BETTER_AUTH_URL` (=https://www.gamifiedaptitude.com), `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `DATABASE_URL`.
+In Google Cloud > APIs & Services > Credentials > your Web OAuth client, the authorised redirect URI `https://www.gamifiedaptitude.com/api/auth/callback/google` must be listed (it already is if web login works).
 
 ## 2. Build an installable test APK
 ```

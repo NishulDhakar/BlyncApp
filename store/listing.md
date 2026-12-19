@@ -6,8 +6,8 @@
 `Practice game-based aptitude tests: Switch, Grid, Digit, Motion and more.`
 
 **Category:** Education   **Tags:** Education, Puzzle, Brain training
-**Contact email:** nishul@cognitivegames.me   **Website:** https://www.cognitivegames.me
-**Privacy policy URL:** https://www.cognitivegames.me/privacy-policy
+**Contact email:** nishul@gamifiedaptitude.com   **Website:** https://www.gamifiedaptitude.com
+**Privacy policy URL:** https://www.gamifiedaptitude.com/privacy-policy
 
 **Full description (4000 max):**
 
@@ -23,14 +23,14 @@ Games in this release
 
 Why Blync
 - Timed rounds in the style of real game-based aptitude tests
-- Your scores and streaks follow you between the app and cognitivegames.me
+- Your scores and streaks follow you between the app and gamifiedaptitude.com
 - Global leaderboard
 - No ads
 - Sign in with Google or email. You can delete your account and data inside the app at any time.
 
 Blync is an independent practice tool. It is not affiliated with, endorsed by or sponsored by any employer or test provider, and it does not guarantee any hiring result.
 
-Questions? Write to nishul@cognitivegames.me.
+Questions? Write to nishul@gamifiedaptitude.com.
 
 ## Screenshots to capture (phone, portrait, 1080x1920, 2 minimum, 6 recommended)
 1. Home with the six game tiles

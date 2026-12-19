@@ -67,7 +67,7 @@ export default function LoginScreen() {
                             {mode === "signin" ? "Welcome back" : "Create account"}
                         </Text>
                         <Text className="text-textSecondary font-bold mb-8">
-                            One Blync account for the app and cognitivegames.me. Save scores and join the leaderboard.
+                            One Blync account for the app and gamifiedaptitude.com. Save scores and join the leaderboard.
                         </Text>
 
                         <TouchableOpacity
