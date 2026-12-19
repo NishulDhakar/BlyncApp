@@ -1,13 +1,13 @@
 # Blync (Android app)
 
-Expo SDK 54 app for [cognitivegames.me](https://www.cognitivegames.me). Same account, scores and leaderboard as the website (better-auth backend in BlyncWeb).
+Expo SDK 54 app for [gamifiedaptitude.com](https://www.gamifiedaptitude.com). Same account, scores and leaderboard as the website (better-auth backend in BlyncWeb).
 
 ## Run
 ```
 npm install
 npx expo start
 ```
-`EXPO_PUBLIC_API_URL` (default https://www.cognitivegames.me) points to the backend, see `.env.example`.
+`EXPO_PUBLIC_API_URL` (default https://www.gamifiedaptitude.com) points to the backend, see `.env.example`.
 
 ## Scripts
 - `npm run typecheck`, `npm run lint`

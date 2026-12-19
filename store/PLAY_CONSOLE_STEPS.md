@@ -4,9 +4,9 @@ Only you can do these, because they happen in your Play Console account.
 
 ## 0. Before you start
 - Open these three links and confirm each loads (they are what Play reviewers will open):
-  https://www.cognitivegames.me/privacy-policy
-  https://www.cognitivegames.me/delete-account
-  https://www.cognitivegames.me/terms-of-service
+  https://www.gamifiedaptitude.com/privacy-policy
+  https://www.gamifiedaptitude.com/delete-account
+  https://www.gamifiedaptitude.com/terms-of-service
 - Create a reviewer account on the website (email + password) and keep it for step 5.
 
 ## 1. Developer account
